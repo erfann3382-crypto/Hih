@@ -1,0 +1,11 @@
+Open Theft Auto - F/A-18 integration patch
+
+1. Make a backup of your existing project folder.
+2. Extract this ZIP directly into the existing project root (the folder that contains project.godot).
+3. Allow scripts/world.gd, scripts/game.gd and README.md to be overwritten.
+4. The new model is installed at assets/vehicles/f18_super_hornet.glb.
+5. Open the project in Godot 4.7+ and let Godot import the new GLB asset.
+6. Run the game. The F/A-18 is parked on its dedicated military runway beside the civilian runways.
+7. Approach the fighter and press F to enter/exit; the existing plane flight controls are reused.
+
+The GLB was supplied with the request. Creator/license metadata was not included in the uploaded file.

@@ -1,0 +1,427 @@
+{
+  "clip_count": 83,
+  "clips": [
+    {
+      "alias": "kiq_action_dance",
+      "path": "res://assets/characters/player_animations/kinemiq/Action_dance.glb",
+      "family": "kinemiq"
+    },
+    {
+      "alias": "kiq_action_interact",
+      "path": "res://assets/characters/player_animations/kinemiq/Action_interact.glb",
+      "family": "kinemiq"
+    },
+    {
+      "alias": "kiq_action_pick_up_from_a_table",
+      "path": "res://assets/characters/player_animations/kinemiq/Action_pick_up_from_a_table.glb",
+      "family": "kinemiq"
+    },
+    {
+      "alias": "kiq_action_sit_down",
+      "path": "res://assets/characters/player_animations/kinemiq/Action_sit_down.glb",
+      "family": "kinemiq"
+    },
+    {
+      "alias": "kiq_action_stand_up_from_sitting",
+      "path": "res://assets/characters/player_animations/kinemiq/Action_stand_up_from_sitting.glb",
+      "family": "kinemiq"
+    },
+    {
+      "alias": "kiq_block_with_the_sword",
+      "path": "res://assets/characters/player_animations/kinemiq/Block_with_the_sword.glb",
+      "family": "kinemiq"
+    },
+    {
+      "alias": "kiq_death_fall_backwards",
+      "path": "res://assets/characters/player_animations/kinemiq/Death_fall_backwards.glb",
+      "family": "kinemiq"
+    },
+    {
+      "alias": "kiq_dodge_roll",
+      "path": "res://assets/characters/player_animations/kinemiq/Dodge_roll.glb",
+      "family": "kinemiq"
+    },
+    {
+      "alias": "kiq_hit_knockback",
+      "path": "res://assets/characters/player_animations/kinemiq/Hit_knockback.glb",
+      "family": "kinemiq"
+    },
+    {
+      "alias": "kiq_hit_to_the_chest",
+      "path": "res://assets/characters/player_animations/kinemiq/Hit_to_the_chest.glb",
+      "family": "kinemiq"
+    },
+    {
+      "alias": "kiq_hit_to_the_head",
+      "path": "res://assets/characters/player_animations/kinemiq/Hit_to_the_head.glb",
+      "family": "kinemiq"
+    },
+    {
+      "alias": "kiq_idle_arms_folded_waiting",
+      "path": "res://assets/characters/player_animations/kinemiq/Idle_arms_folded_waiting.glb",
+      "family": "kinemiq"
+    },
+    {
+      "alias": "kiq_idle_crouching",
+      "path": "res://assets/characters/player_animations/kinemiq/Idle_crouching.glb",
+      "family": "kinemiq"
+    },
+    {
+      "alias": "kiq_idle_relaxed",
+      "path": "res://assets/characters/player_animations/kinemiq/Idle_relaxed.glb",
+      "family": "kinemiq"
+    },
+    {
+      "alias": "kiq_idle_sitting",
+      "path": "res://assets/characters/player_animations/kinemiq/Idle_sitting.glb",
+      "family": "kinemiq"
+    },
+    {
+      "alias": "kiq_idle_talking",
+      "path": "res://assets/characters/player_animations/kinemiq/Idle_talking.glb",
+      "family": "kinemiq"
+    },
+    {
+      "alias": "kiq_idle_with_a_sword",
+      "path": "res://assets/characters/player_animations/kinemiq/Idle_with_a_sword.glb",
+      "family": "kinemiq"
+    },
+    {
+      "alias": "kiq_idle_zombie",
+      "path": "res://assets/characters/player_animations/kinemiq/Idle_zombie.glb",
+      "family": "kinemiq"
+    },
+    {
+      "alias": "kiq_jump_in_the_air",
+      "path": "res://assets/characters/player_animations/kinemiq/Jump_in_the_air.glb",
+      "family": "kinemiq"
+    },
+    {
+      "alias": "kiq_jump_landing",
+      "path": "res://assets/characters/player_animations/kinemiq/Jump_landing.glb",
+      "family": "kinemiq"
+    },
+    {
+      "alias": "kiq_jump_take_off",
+      "path": "res://assets/characters/player_animations/kinemiq/Jump_take_off.glb",
+      "family": "kinemiq"
+    },
+    {
+      "alias": "kiq_move_climb_up_1_m",
+      "path": "res://assets/characters/player_animations/kinemiq/Move_climb_up_1_m.glb",
+      "family": "kinemiq"
+    },
+    {
+      "alias": "kiq_move_get_up_from_the_ground",
+      "path": "res://assets/characters/player_animations/kinemiq/Move_get_up_from_the_ground.glb",
+      "family": "kinemiq"
+    },
+    {
+      "alias": "kiq_punch_cross_right_2",
+      "path": "res://assets/characters/player_animations/kinemiq/Punch_cross_right_2.glb",
+      "family": "kinemiq"
+    },
+    {
+      "alias": "kiq_punch_hook_right_2",
+      "path": "res://assets/characters/player_animations/kinemiq/Punch_hook_right_2.glb",
+      "family": "kinemiq"
+    },
+    {
+      "alias": "kiq_punch_jab_left_2",
+      "path": "res://assets/characters/player_animations/kinemiq/Punch_jab_left_2.glb",
+      "family": "kinemiq"
+    },
+    {
+      "alias": "kiq_run_jog_forwards",
+      "path": "res://assets/characters/player_animations/kinemiq/Run_jog_forwards.glb",
+      "family": "kinemiq"
+    },
+    {
+      "alias": "kiq_run_sprint",
+      "path": "res://assets/characters/player_animations/kinemiq/Run_sprint.glb",
+      "family": "kinemiq"
+    },
+    {
+      "alias": "kiq_strike_zombie_scratch",
+      "path": "res://assets/characters/player_animations/kinemiq/Strike_zombie_scratch.glb",
+      "family": "kinemiq"
+    },
+    {
+      "alias": "kiq_sword_slash",
+      "path": "res://assets/characters/player_animations/kinemiq/Sword_slash.glb",
+      "family": "kinemiq"
+    },
+    {
+      "alias": "kiq_walk_carrying",
+      "path": "res://assets/characters/player_animations/kinemiq/Walk_carrying.glb",
+      "family": "kinemiq"
+    },
+    {
+      "alias": "kiq_walk_crouched_forwards",
+      "path": "res://assets/characters/player_animations/kinemiq/Walk_crouched_forwards.glb",
+      "family": "kinemiq"
+    },
+    {
+      "alias": "kiq_walk_formal",
+      "path": "res://assets/characters/player_animations/kinemiq/Walk_formal.glb",
+      "family": "kinemiq"
+    },
+    {
+      "alias": "kiq_walk_forwards",
+      "path": "res://assets/characters/player_animations/kinemiq/Walk_forwards.glb",
+      "family": "kinemiq"
+    },
+    {
+      "alias": "kiq_walk_zombie_forwards",
+      "path": "res://assets/characters/player_animations/kinemiq/Walk_zombie_forwards.glb",
+      "family": "kinemiq"
+    },
+    {
+      "alias": "kiqroot_punch_cross_right_2",
+      "path": "res://assets/characters/player_animations/kinemiq_root/Punch_-_cross_right_2.glb",
+      "family": "kinemiq_root"
+    },
+    {
+      "alias": "mix_action_driving",
+      "path": "res://assets/characters/player_animations/mixamo/Action_-_driving_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_action_fixing_kneeling",
+      "path": "res://assets/characters/player_animations/mixamo/Action_-_fixing_kneeling_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_action_reeling_in",
+      "path": "res://assets/characters/player_animations/mixamo/Action_-_reeling_in_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_action_stand_up_from_sitting",
+      "path": "res://assets/characters/player_animations/mixamo/Action_-_stand_up_from_sitting_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_action_walk_and_bow",
+      "path": "res://assets/characters/player_animations/mixamo/Action_-_walk_and_bow_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_counter_enter",
+      "path": "res://assets/characters/player_animations/mixamo/Counter_Enter_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_crawl_exit",
+      "path": "res://assets/characters/player_animations/mixamo/Crawl_Exit_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_crouch_bwd_r_loop",
+      "path": "res://assets/characters/player_animations/mixamo/Crouch_Bwd_R_Loop_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_death_fall_backwards",
+      "path": "res://assets/characters/player_animations/mixamo/Death_-_fall_backwards_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_dodge_roll",
+      "path": "res://assets/characters/player_animations/mixamo/Dodge_-_roll_mixamo.gltf",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_hit_knockback",
+      "path": "res://assets/characters/player_animations/mixamo/Hit_-_knockback_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_hit_landing_impact",
+      "path": "res://assets/characters/player_animations/mixamo/Hit_-_landing_impact_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_hit_shoulder_l",
+      "path": "res://assets/characters/player_animations/mixamo/Hit_Shoulder_L_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_idle_crouching",
+      "path": "res://assets/characters/player_animations/mixamo/Idle_-_crouching_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_jog_bwd_l_loop",
+      "path": "res://assets/characters/player_animations/mixamo/Jog_Bwd_L_Loop_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_jog_fwd_leanl_loop",
+      "path": "res://assets/characters/player_animations/mixamo/Jog_Fwd_LeanL_Loop_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_jump_ninja_landing",
+      "path": "res://assets/characters/player_animations/mixamo/Jump_-_ninja_landing_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_kick_crescent_right",
+      "path": "res://assets/characters/player_animations/mixamo/Kick_-_crescent_right_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_kick_roundhouse_right",
+      "path": "res://assets/characters/player_animations/mixamo/Kick_-_roundhouse_right_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_kick_spinning_back_kick",
+      "path": "res://assets/characters/player_animations/mixamo/Kick_-_spinning_back_kick_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_kick_spinning_crescent_left",
+      "path": "res://assets/characters/player_animations/mixamo/Kick_-_spinning_crescent_left_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_move_climb_up_1_m",
+      "path": "res://assets/characters/player_animations/mixamo/Move_-_climb_up_1_m_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_move_crawl_backwards",
+      "path": "res://assets/characters/player_animations/mixamo/Move_-_crawl_backwards_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_move_crouch_to_lie_down",
+      "path": "res://assets/characters/player_animations/mixamo/Move_-_crouch_to_lie_down_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_move_falling_from_the_air",
+      "path": "res://assets/characters/player_animations/mixamo/Move_-_falling_from_the_air_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_move_get_off_a_wall_2_m",
+      "path": "res://assets/characters/player_animations/mixamo/Move_-_get_off_a_wall_2_m_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_move_get_up_from_lying_female",
+      "path": "res://assets/characters/player_animations/mixamo/Move_-_get_up_from_lying_female_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_move_kip_up_from_the_ground",
+      "path": "res://assets/characters/player_animations/mixamo/Move_-_kip-up_from_the_ground_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_move_step_up",
+      "path": "res://assets/characters/player_animations/mixamo/Move_-_step_up_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_move_vault",
+      "path": "res://assets/characters/player_animations/mixamo/Move_-_vault_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_punch_combo_of_punches_and_kicks",
+      "path": "res://assets/characters/player_animations/mixamo/Punch_-_combo_of_punches_and_kicks_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_punch_cross_right",
+      "path": "res://assets/characters/player_animations/mixamo/Punch_-_cross_right_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_punch_hook_left",
+      "path": "res://assets/characters/player_animations/mixamo/Punch_-_hook_left_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_punch_hook_right",
+      "path": "res://assets/characters/player_animations/mixamo/Punch_-_hook_right_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_punch_jab_right",
+      "path": "res://assets/characters/player_animations/mixamo/Punch_-_jab_right_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_punch_uppercut_right",
+      "path": "res://assets/characters/player_animations/mixamo/Punch_-_uppercut_right_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_recovery_after_light_slash_a",
+      "path": "res://assets/characters/player_animations/mixamo/Recovery_-_after_light_slash_A_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_recovery_after_slash_b",
+      "path": "res://assets/characters/player_animations/mixamo/Recovery_-_after_slash_B_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_recovery_after_the_knee",
+      "path": "res://assets/characters/player_animations/mixamo/Recovery_-_after_the_knee_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_sitting_idle03_loop",
+      "path": "res://assets/characters/player_animations/mixamo/Sitting_Idle03_Loop_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_sword_aerial_combo",
+      "path": "res://assets/characters/player_animations/mixamo/Sword_-_aerial_combo_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_sword_heavy_combo",
+      "path": "res://assets/characters/player_animations/mixamo/Sword_-_heavy_combo_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_sword_heavy_slash_a",
+      "path": "res://assets/characters/player_animations/mixamo/Sword_-_heavy_slash_A_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_sword_heavy_slash_c",
+      "path": "res://assets/characters/player_animations/mixamo/Sword_-_heavy_slash_C_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_sword_light_slash_b",
+      "path": "res://assets/characters/player_animations/mixamo/Sword_-_light_slash_B_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_sword_light_slash_c",
+      "path": "res://assets/characters/player_animations/mixamo/Sword_-_light_slash_C_mixamo.glb",
+      "family": "mixamo"
+    },
+    {
+      "alias": "mix_sword_light_slash_d",
+      "path": "res://assets/characters/player_animations/mixamo/Sword_-_light_slash_D_mixamo.glb",
+      "family": "mixamo"
+    }
+  ],
+  "notes": [
+    "GLB and FBX forms in the source archive are duplicate motion files; one preferred GLB/GLTF source per clip is included.",
+    "The root Dodge_-_roll_mixamo.gltf is included alongside the GLB clips.",
+    "The duplicate animat/a/Punch_-_cross_right_2.glb is omitted.",
+    "KinemIQ mannequin model is a rig reference, not an animation clip.",
+    "No kiss animation is included in the supplied archive."
+  ]
+}
