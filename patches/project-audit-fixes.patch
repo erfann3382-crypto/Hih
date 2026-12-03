@@ -1,7 +1,10 @@
-diff --git a/scripts/player_animation_controller.gd b/scripts/player_animation_controller.gd
+# Game patch bundle: verified targeted fixes
+# Apply from the repository root with: git apply patches/project-audit-fixes.patch
+
+ diff --git a/scripts/player_animation_controller.gd b/scripts/player_animation_controller.gd
 --- a/scripts/player_animation_controller.gd
 +++ b/scripts/player_animation_controller.gd
-@@ -156,23 +156,42 @@ static func attach(wrapper: Node3D, model_root: Node3D) -> int:
+@@ -156,23 +156,40 @@ static func attach(wrapper: Node3D, model_root: Node3D) -> int:
  	for alias_variant in CLIP_PATHS.keys():
  		var alias := String(alias_variant)
  		var path: String = String(CLIP_PATHS[alias_variant])
@@ -27,8 +30,8 @@ diff --git a/scripts/player_animation_controller.gd b/scripts/player_animation_c
 +			if not source_names.is_empty():
 +				source_animation = source_library.get_animation(source_names[0])
 +		elif resource is PackedScene:
-+			# Godot imports GLB/GLTF animation assets as PackedScenes, not
-+			# AnimationLibrary resources. Read their clip from the embedded player.
++			# GLB/GLTF files are imported as PackedScenes in Godot; extract the
++			# embedded clip instead of rejecting every animation asset.
 +			temporary_scene = (resource as PackedScene).instantiate()
 +			var source_player := _find_animation_player(temporary_scene)
 +			if source_player != null:
@@ -52,7 +55,7 @@ diff --git a/scripts/player_animation_controller.gd b/scripts/player_animation_c
  			continue
 +		if temporary_scene != null:
 +			temporary_scene.free()
-@@ -262,6 +281,15 @@ static func _find_skeleton(node: Node) -> Skeleton3D:
+@@ -262,6 +279,15 @@ static func _find_skeleton(node: Node) -> Skeleton3D:
  		if found != null:
  			return found
  	return null
@@ -69,27 +72,28 @@ diff --git a/scripts/player_animation_controller.gd b/scripts/player_animation_c
  diff --git a/scripts/touch_hud.gd b/scripts/touch_hud.gd
 --- a/scripts/touch_hud.gd
 +++ b/scripts/touch_hud.gd
-@@ -74,6 +74,7 @@ var _look_touch := -1
+@@ -72,6 +72,7 @@ var _look_touch := -1
  var _fire_touch := -1
  var _flight_touch := -1
 +const MOUSE_TOUCH_INDEX := -2
-@@ -252,6 +253,18 @@ func _input(event: InputEvent) -> void:
+@@ -252,6 +253,17 @@ func _input(event: InputEvent) -> void:
  		if event is InputEventScreenTouch and not event.pressed:
  			_release(event.index)
  		return
-+	# Route desktop mouse clicks through the same hit-testing as touch. This also
-+	# makes the on-screen fighter FIRE/SYS controls usable in desktop playtests.
++	# Route desktop mouse clicks through the same hit-testing as touch so the
++	# visible fighter HUD controls can be tested and used with a mouse.
 +	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 +		if event.pressed and owns_position(event.position):
 +			_press(MOUSE_TOUCH_INDEX, event.position)
 +			get_viewport().set_input_as_handled()
-+		elif not event.pressed and (_fire_touch == MOUSE_TOUCH_INDEX \
-+				or _radial_anchor_touch == MOUSE_TOUCH_INDEX):
++		elif not event.pressed and (_fire_touch == MOUSE_TOUCH_INDEX or _radial_anchor_touch == MOUSE_TOUCH_INDEX):
 +			_release(MOUSE_TOUCH_INDEX)
 +			get_viewport().set_input_as_handled()
 +		return
  	if event is InputEventScreenTouch:
-*** diff --git a/scripts/game.gd b/scripts/game.gd
+ 		if event.pressed:
+ 			_press(event.index, event.position)
+ diff --git a/scripts/game.gd b/scripts/game.gd
 --- a/scripts/game.gd
 +++ b/scripts/game.gd
 @@ -899,7 +899,8 @@ func _input(event: InputEvent) -> void:
@@ -101,33 +105,30 @@ diff --git a/scripts/player_animation_controller.gd b/scripts/player_animation_c
 +			and not _touch_hud_owns_position(event.position):
  		_air_target_click_held = true
  		_select_air_target_at(event.position)
-*** diff --git a/scripts/human.gd b/scripts/human.gd
+ diff --git a/scripts/human.gd b/scripts/human.gd
 --- a/scripts/human.gd
 +++ b/scripts/human.gd
-@@ -46,6 +46,9 @@ const ARM_DOWN := 1.45
- const _X := Vector3(1, 0, 0)      # skeleton-space left/right axis (limb swing)
+@@ -46,6 +46,8 @@ const _X := Vector3(1, 0, 0)      # skeleton-space left/right axis (limb swing)
  const _Y := Vector3(0, 1, 0)      # skeleton-space vertical axis (pelvis/head yaw)
  const _Z := Vector3(0, 0, 1)      # skeleton-space forward axis (arms down)
 +const CHARACTER_DRAW_DISTANCE := 135.0
 +const CHARACTER_ANIMATION_DISTANCE := 85.0
-@@ -157,6 +160,14 @@ static func build_model(kind: String, skin := -1, shirt := -1, _pants := 0x2a2a3a, hair := 0x2a1a08, hat := -1, female := false) -> Node3D:
- 	model.scale = Vector3(cfg.height_scale, cfg.height_scale, cfg.height_scale)
+@@ -157,6 +159,12 @@ static func build_model(kind: String, skin := -1, shirt := -1, _pants := 0x2a2a3a, hair := 0x2a1a08, hat := -1, female := false) -> Node3D:
  	model.rotation.y = cfg.face_offset
  	g.add_child(model)
-+	# Avoid submitting distant skinned people to the renderer. Keep an overlap
-+	# margin so visibility doesn't flicker at the cutoff while the camera moves.
++	# Bound render work for every rigged pedestrian and retain a small fade margin.
 +	for mesh_node in _all(model, "MeshInstance3D"):
 +		var mesh_instance := mesh_node as MeshInstance3D
 +		mesh_instance.visibility_range_end = CHARACTER_DRAW_DISTANCE
 +		mesh_instance.visibility_range_end_margin = 12.0
-@@ -370,6 +381,11 @@ static func animate(node: Node3D, phase: float, moving: bool, leg_amp := 0.7, arm_amp := 0.49) -> void:
-+	# NPC mocap and procedural bone posing are intentionally throttled by
-+	# camera distance; the actor/gameplay simulation itself continues normally.
+@@ -370,6 +378,10 @@ static func animate(node: Node3D, phase: float, moving: bool, leg_amp := 0.7, arm_amp := 0.49) -> void:
+ static func animate(node: Node3D, phase: float, moving: bool, leg_amp := 0.7, arm_amp := 0.49) -> void:
++	# Distant NPCs keep their gameplay state but skip expensive skeleton/mocap poses.
 +	if not _within_animation_distance(node):
 +		return
 +
  	if node.has_meta("anim_player"):
-@@ -405,6 +421,16 @@ static func animate(node: Node3D, phase: float, moving: bool, leg_amp := 0.7, arm_amp := 0.49) -> void:
+@@ -405,6 +417,15 @@ static func animate(node: Node3D, phase: float, moving: bool, leg_amp := 0.7, arm_amp := 0.49) -> void:
  	lim.armR.rotation.x = sw * arm_amp
 +
 +
@@ -137,16 +138,14 @@ diff --git a/scripts/player_animation_controller.gd b/scripts/player_animation_c
 +	var camera := node.get_viewport().get_camera_3d()
 +	if camera == null:
 +		return true
-+	return camera.global_position.distance_squared_to(node.global_position) \
-+		<= CHARACTER_ANIMATION_DISTANCE * CHARACTER_ANIMATION_DISTANCE
-*** diff --git a/scripts/autoload/gamepad.gd b/scripts/autoload/gamepad.gd
++	return camera.global_position.distance_squared_to(node.global_position) <= CHARACTER_ANIMATION_DISTANCE * CHARACTER_ANIMATION_DISTANCE
+ diff --git a/scripts/autoload/gamepad.gd b/scripts/autoload/gamepad.gd
 --- a/scripts/autoload/gamepad.gd
 +++ b/scripts/autoload/gamepad.gd
 @@ -51,6 +51,11 @@ func _pick_device() -> void:
  	if device >= 0:
  		Input.stop_joy_vibration(device)
-+	# A disconnected pad's active engine layer/pulses must not leak onto the
-+	# next device that is connected.
++	# Discard stale rumble state when a controller disconnects or changes.
 +	_base_weak = 0.0
 +	_base_strong = 0.0
 +	_pulses.clear()
