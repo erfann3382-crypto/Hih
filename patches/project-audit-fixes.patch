@@ -1,0 +1,155 @@
+diff --git a/scripts/player_animation_controller.gd b/scripts/player_animation_controller.gd
+--- a/scripts/player_animation_controller.gd
++++ b/scripts/player_animation_controller.gd
+@@ -156,23 +156,42 @@ static func attach(wrapper: Node3D, model_root: Node3D) -> int:
+ 	for alias_variant in CLIP_PATHS.keys():
+ 		var alias := String(alias_variant)
+ 		var path: String = String(CLIP_PATHS[alias_variant])
+ 		var resource: Resource = ResourceLoader.load(path)
+ 		if resource == null:
+ 			failed.append(alias + ": ResourceLoader returned null")
+ 			continue
+-		if not (resource is AnimationLibrary):
+-			failed.append(alias + ": expected AnimationLibrary, got " + resource.get_class())
+-			continue
+-
+-		var source_library := resource as AnimationLibrary
+-		var source_names := source_library.get_animation_list()
+-		if source_names.is_empty():
+-			failed.append(alias + ": AnimationLibrary has no clips")
+-			continue
+-		var source_animation := source_library.get_animation(source_names[0])
++		var source_animation: Animation = null
++		var temporary_scene: Node = null
++		if resource is AnimationLibrary:
++			var source_library := resource as AnimationLibrary
++			var source_names := source_library.get_animation_list()
++			if not source_names.is_empty():
++				source_animation = source_library.get_animation(source_names[0])
++		elif resource is PackedScene:
++			# Godot imports GLB/GLTF animation assets as PackedScenes, not
++			# AnimationLibrary resources. Read their clip from the embedded player.
++			temporary_scene = (resource as PackedScene).instantiate()
++			var source_player := _find_animation_player(temporary_scene)
++			if source_player != null:
++				var clip_names := source_player.get_animation_list()
++				if not clip_names.is_empty():
++					source_animation = source_player.get_animation(clip_names[0])
++		else:
++			failed.append(alias + ": unsupported animation resource " + resource.get_class())
++			continue
+ 		if source_animation == null or source_animation.get_track_count() == 0:
++			if temporary_scene != null:
++				temporary_scene.free()
+ 			failed.append(alias + ": animation has no tracks")
+ 			continue
+ 
+ 		var animation := source_animation.duplicate() as Animation
+ 		if animation == null:
++			if temporary_scene != null:
++				temporary_scene.free()
+ 			failed.append(alias + ": animation duplicate failed")
+ 			continue
++		if temporary_scene != null:
++			temporary_scene.free()
+@@ -262,6 +281,15 @@ static func _find_skeleton(node: Node) -> Skeleton3D:
+ 		if found != null:
+ 			return found
+ 	return null
++
++
++static func _find_animation_player(node: Node) -> AnimationPlayer:
++	if node is AnimationPlayer:
++		return node as AnimationPlayer
++	for child in node.get_children():
++		var found := _find_animation_player(child)
++		if found != null:
++			return found
++	return null
+ diff --git a/scripts/touch_hud.gd b/scripts/touch_hud.gd
+--- a/scripts/touch_hud.gd
++++ b/scripts/touch_hud.gd
+@@ -74,6 +74,7 @@ var _look_touch := -1
+ var _fire_touch := -1
+ var _flight_touch := -1
++const MOUSE_TOUCH_INDEX := -2
+@@ -252,6 +253,18 @@ func _input(event: InputEvent) -> void:
+ 		if event is InputEventScreenTouch and not event.pressed:
+ 			_release(event.index)
+ 		return
++	# Route desktop mouse clicks through the same hit-testing as touch. This also
++	# makes the on-screen fighter FIRE/SYS controls usable in desktop playtests.
++	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
++		if event.pressed and owns_position(event.position):
++			_press(MOUSE_TOUCH_INDEX, event.position)
++			get_viewport().set_input_as_handled()
++		elif not event.pressed and (_fire_touch == MOUSE_TOUCH_INDEX \
++				or _radial_anchor_touch == MOUSE_TOUCH_INDEX):
++			_release(MOUSE_TOUCH_INDEX)
++			get_viewport().set_input_as_handled()
++		return
+ 	if event is InputEventScreenTouch:
+*** diff --git a/scripts/game.gd b/scripts/game.gd
+--- a/scripts/game.gd
++++ b/scripts/game.gd
+@@ -899,7 +899,8 @@ func _input(event: InputEvent) -> void:
+ 			get_viewport().set_input_as_handled()
+ 			return
+ 	if event is InputEventMouseButton and event.pressed and _is_f18_pilot() \
+-			and event.button_index == MOUSE_BUTTON_LEFT:
++			and event.button_index == MOUSE_BUTTON_LEFT \
++			and not _touch_hud_owns_position(event.position):
+ 		_air_target_click_held = true
+ 		_select_air_target_at(event.position)
+*** diff --git a/scripts/human.gd b/scripts/human.gd
+--- a/scripts/human.gd
++++ b/scripts/human.gd
+@@ -46,6 +46,9 @@ const ARM_DOWN := 1.45
+ const _X := Vector3(1, 0, 0)      # skeleton-space left/right axis (limb swing)
+ const _Y := Vector3(0, 1, 0)      # skeleton-space vertical axis (pelvis/head yaw)
+ const _Z := Vector3(0, 0, 1)      # skeleton-space forward axis (arms down)
++const CHARACTER_DRAW_DISTANCE := 135.0
++const CHARACTER_ANIMATION_DISTANCE := 85.0
+@@ -157,6 +160,14 @@ static func build_model(kind: String, skin := -1, shirt := -1, _pants := 0x2a2a3a, hair := 0x2a1a08, hat := -1, female := false) -> Node3D:
+ 	model.scale = Vector3(cfg.height_scale, cfg.height_scale, cfg.height_scale)
+ 	model.rotation.y = cfg.face_offset
+ 	g.add_child(model)
++	# Avoid submitting distant skinned people to the renderer. Keep an overlap
++	# margin so visibility doesn't flicker at the cutoff while the camera moves.
++	for mesh_node in _all(model, "MeshInstance3D"):
++		var mesh_instance := mesh_node as MeshInstance3D
++		mesh_instance.visibility_range_end = CHARACTER_DRAW_DISTANCE
++		mesh_instance.visibility_range_end_margin = 12.0
+@@ -370,6 +381,11 @@ static func animate(node: Node3D, phase: float, moving: bool, leg_amp := 0.7, arm_amp := 0.49) -> void:
++	# NPC mocap and procedural bone posing are intentionally throttled by
++	# camera distance; the actor/gameplay simulation itself continues normally.
++	if not _within_animation_distance(node):
++		return
++
+ 	if node.has_meta("anim_player"):
+@@ -405,6 +421,16 @@ static func animate(node: Node3D, phase: float, moving: bool, leg_amp := 0.7, arm_amp := 0.49) -> void:
+ 	lim.armR.rotation.x = sw * arm_amp
++
++
++static func _within_animation_distance(node: Node3D) -> bool:
++	if node == null or not node.is_inside_tree():
++		return true
++	var camera := node.get_viewport().get_camera_3d()
++	if camera == null:
++		return true
++	return camera.global_position.distance_squared_to(node.global_position) \
++		<= CHARACTER_ANIMATION_DISTANCE * CHARACTER_ANIMATION_DISTANCE
+*** diff --git a/scripts/autoload/gamepad.gd b/scripts/autoload/gamepad.gd
+--- a/scripts/autoload/gamepad.gd
++++ b/scripts/autoload/gamepad.gd
+@@ -51,6 +51,11 @@ func _pick_device() -> void:
+ 	if device >= 0:
+ 		Input.stop_joy_vibration(device)
++	# A disconnected pad's active engine layer/pulses must not leak onto the
++	# next device that is connected.
++	_base_weak = 0.0
++	_base_strong = 0.0
++	_pulses.clear()
++	_emitting = false
+ 	device = new_dev
+*** end diff
